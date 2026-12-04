@@ -1,0 +1,8 @@
+# Javaのビルド生成物
+/build/
+
+# データベース接続情報
+/src/main/resources/db.properties
+
+/.metadata/
+/Servers/
