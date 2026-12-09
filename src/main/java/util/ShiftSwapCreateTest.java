@@ -4,84 +4,89 @@ package util;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Scanner;
 
 public class ShiftSwapCreateTest {
 
-    public static void main(String[] args) {
+	public static void main(String[] args) {
 
-        IO.println("スタッフIDを入力してください：");
-        String staffId = IO.readln();
+		Scanner scanner = new Scanner(
+				new java.io.InputStreamReader(
+						System.in,
+						java.nio.charset.StandardCharsets.UTF_8));
+		IO.println("スタッフIDを入力してください：");
+		String staffId = scanner.nextLine();
 
-        IO.println("募集するシフトIDを入力してください：");
-        String shiftIdText = IO.readln();
+		IO.println("募集するシフトIDを入力してください：");
+		String shiftIdText = scanner.nextLine();
 
-        int shiftId;
+		int shiftId;
 
-        try {
-            shiftId = Integer.parseInt(shiftIdText);
-        } catch (NumberFormatException e) {
-            IO.println("シフトIDは数字で入力してください。");
-            return;
-        }
+		try {
+			shiftId = Integer.parseInt(shiftIdText);
+		} catch (NumberFormatException e) {
+			IO.println("シフトIDは数字で入力してください。");
+			return;
+		}
 
-        IO.println("募集メッセージを入力してください：");
-        String message = IO.readln();
+		IO.println("募集メッセージを入力してください：");
 
-        if (staffId.isBlank()) {
-            IO.println("スタッフIDを入力してください。");
-            return;
-        }
+		String message = scanner.nextLine();
+		IO.println("入力内容の確認：" + message);
 
-        String checkSql = """
-                SELECT shift_id
-                FROM SHIFT
-                WHERE shift_id = ?
-                  AND staff_id = ?
-                """;
+		if (staffId.isBlank()) {
+			IO.println("スタッフIDを入力してください。");
+			return;
+		}
 
-        String insertSql = """
-                INSERT INTO SHIFT_SWAP
-                    (shift_id, staff_id, message)
-                VALUES (?, ?, ?)
-                """;
+		String checkSql = """
+				SELECT shift_id
+				FROM SHIFT
+				WHERE shift_id = ?
+				  AND staff_id = ?
+				""";
 
-        try (Connection connection = DBConnection.getConnection()) {
+		String insertSql = """
+				INSERT INTO SHIFT_SWAP
+				    (shift_id, staff_id, message)
+				VALUES (?, ?, ?)
+				""";
 
-            // 自分のシフトか確認
-            try (PreparedStatement checkStatement =
-                    connection.prepareStatement(checkSql)) {
+		try (Connection connection = DBConnection.getConnection()) {
 
-                checkStatement.setInt(1, shiftId);
-                checkStatement.setString(2, staffId);
+			// 自分のシフトか確認
+			try (PreparedStatement checkStatement = connection.prepareStatement(checkSql)) {
 
-                try (ResultSet result = checkStatement.executeQuery()) {
+				checkStatement.setInt(1, shiftId);
+				checkStatement.setString(2, staffId);
 
-                    if (!result.next()) {
-                        IO.println("指定したシフトが見つからないか、自分のシフトではありません。");
-                        return;
-                    }
-                }
-            }
+				try (ResultSet result = checkStatement.executeQuery()) {
 
-            // 交換募集を登録
-            try (PreparedStatement insertStatement =
-                    connection.prepareStatement(insertSql)) {
+					if (!result.next()) {
+						IO.println("指定したシフトが見つからないか、自分のシフトではありません。");
+						return;
+					}
+				}
+			}
 
-                insertStatement.setInt(1, shiftId);
-                insertStatement.setString(2, staffId);
-                insertStatement.setString(3, message);
+			// 交換募集を登録
+			try (PreparedStatement insertStatement = connection.prepareStatement(insertSql)) {
 
-                int count = insertStatement.executeUpdate();
+				insertStatement.setInt(1, shiftId);
+				insertStatement.setString(2, staffId);
+				insertStatement.setString(3, message);
 
-                if (count > 0) {
-                    IO.println("シフト交換の募集を投稿しました！");
-                } else {
-                    IO.println("投稿できませんでした。");
-                }
-            }
+				int count = insertStatement.executeUpdate();
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+				if (count > 0) {
+					IO.println("シフト交換の募集を投稿しました！");
+				} else {
+					IO.println("投稿できませんでした。");
+				}
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 }
