@@ -1,3 +1,4 @@
+
 package util;
 
 import java.sql.Connection;
@@ -9,11 +10,18 @@ public class StaffTest {
 
     public static void main(String[] args) {
 
-        String sql = "SELECT staff_id, staff_name, role FROM STAFF";
+        String sql = """
+                SELECT staff_id, staff_name, role
+                FROM STAFF
+                WHERE is_active = 1
+                ORDER BY staff_id
+                """;
 
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
+
+            IO.println("=== 利用中スタッフ一覧 ===");
 
             while (resultSet.next()) {
 
