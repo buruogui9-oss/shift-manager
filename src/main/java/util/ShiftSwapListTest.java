@@ -37,32 +37,32 @@ public class ShiftSwapListTest {
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
 
-            System.out.println("===== シフト交換募集一覧 =====");
+            IO.println("===== シフト交換募集一覧 =====");
 
             boolean found = false;
 
             while (rs.next()) {
                 found = true;
 
-                System.out.println("----------------------------");
-                System.out.println("募集ID：" + rs.getInt("swap_id"));
-                System.out.println("募集スタッフ：" + rs.getString("staff_name"));
-                System.out.println("勤務日：" + rs.getDate("work_date"));
-                System.out.println("勤務時間："
+                IO.println("----------------------------");
+                IO.println("募集ID：" + rs.getInt("swap_id"));
+                IO.println("募集スタッフ：" + rs.getString("staff_name"));
+                IO.println("勤務日：" + rs.getDate("work_date"));
+                IO.println("勤務時間："
                         + rs.getTime("start_time")
                         + " ～ "
                         + rs.getTime("end_time"));
-                System.out.println("メッセージ：" + rs.getString("message"));
-                System.out.println("状態：" + rs.getString("status"));
-                System.out.println("投稿日時：" + rs.getTimestamp("created_at"));
+                IO.println("メッセージ：" + rs.getString("message"));
+                IO.println("状態：" + rs.getString("status"));
+                IO.println("投稿日時：" + rs.getTimestamp("created_at"));
             }
 
             if (!found) {
-                System.out.println("現在、交換募集はありません。");
+                IO.println("現在、交換募集はありません。");
             }
 
         } catch (Exception e) {
-            System.out.println("シフト交換募集一覧の取得に失敗しました。");
+            IO.println("シフト交換募集一覧の取得に失敗しました。");
             e.printStackTrace();
         }
     }

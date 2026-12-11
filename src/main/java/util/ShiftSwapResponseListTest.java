@@ -25,7 +25,7 @@ public class ShiftSwapResponseListTest {
         try {
             swapId = Integer.parseInt(scanner.nextLine());
         } catch (NumberFormatException e) {
-            System.out.println("募集IDは数字で入力してください。");
+            IO.println("募集IDは数字で入力してください。");
             return;
         }
 
@@ -53,19 +53,19 @@ public class ShiftSwapResponseListTest {
 
             try (ResultSet result = statement.executeQuery()) {
 
-                System.out.println("===== シフト交換の反応一覧 =====");
+                IO.println("===== シフト交換の反応一覧 =====");
 
                 boolean found = false;
 
                 while (result.next()) {
                     found = true;
 
-                    System.out.println("----------------------------");
-                    System.out.println("反応ID：" + result.getInt("response_id"));
-                    System.out.println("スタッフID：" + result.getString("staff_id"));
-                    System.out.println("スタッフ名：" + result.getString("staff_name"));
-                    System.out.println("メッセージ：" + result.getString("message"));
-                    System.out.println("投稿日時：" + result.getTimestamp("created_at"));
+                    IO.println("----------------------------");
+                    IO.println("反応ID：" + result.getInt("response_id"));
+                    IO.println("スタッフID：" + result.getString("staff_id"));
+                    IO.println("スタッフ名：" + result.getString("staff_name"));
+                    IO.println("メッセージ：" + result.getString("message"));
+                    IO.println("投稿日時：" + result.getTimestamp("created_at"));
                 }
 
                 if (!found) {
