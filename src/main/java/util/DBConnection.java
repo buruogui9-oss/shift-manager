@@ -1,3 +1,4 @@
+
 package util;
 
 import java.io.IOException;
@@ -10,6 +11,14 @@ import java.util.Properties;
 public class DBConnection {
 
     public static Connection getConnection() throws SQLException {
+
+        // MySQLドライバーを読み込む
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException(
+                    "MySQL JDBCドライバーが見つかりません。", e);
+        }
 
         Properties properties = new Properties();
 

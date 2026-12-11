@@ -48,11 +48,12 @@ if (staffId == null || role == null) {
 	<h2>スタッフメニュー</h2>
 	<ul>
 		<li><a href="shift-request.jsp">シフト希望提出</a></li>
-		<li><a href="my-shift-requests">自分のシフト希望一覧</a></li>
-		<li>自分のシフト確認</li>
+		<li><a href="my-shift-requests">シフト希望一覧</a></li>
+		<li><a href="my-shifts">自分の確定シフト一覧</a></li>
+		<li>シフト確認</li>
 		<li>勤務時間・給与確認</li>
 		<li>シフト交代募集</li>
-		<li>店舗ルール確認</li>
+		<li>店舗ルール</li>
 	</ul>
 
 	<%
