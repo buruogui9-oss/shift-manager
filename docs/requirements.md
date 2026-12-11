@@ -91,6 +91,12 @@
 - Java
 - Servlet / JSP
 - Apache Tomcat
-- H2 Database（初期開発）
+- MySQL 8.0　MySQL Workbench
 - Eclipse（Pleiades）
 - Git / GitHub
+
+## データの削除について
+
+スタッフ情報は、過去の勤務履歴を保持するため、データベースから完全に削除せず、利用状態を変更することで管理する。
+
+退職したスタッフは利用停止状態とし、通常のログインやスタッフ一覧の対象から除外する。
