@@ -20,7 +20,22 @@ List<Map<String, Object>> staffList = (List<Map<String, Object>>) request.getAtt
 <title>スタッフ一覧</title>
 </head>
 <body>
+	<%
+	String success = request.getParameter("success");
+	String error = request.getParameter("error");
 
+	if ("updated".equals(success)) {
+	%>
+	<p>スタッフ情報を更新しました。</p>
+	<%
+}
+
+if ("notfound".equals(error)) {
+%>
+	<p>対象のスタッフが見つかりません。</p>
+	<%
+}
+%>
 	<h1>スタッフ一覧</h1>
 
 	<p>
@@ -37,6 +52,7 @@ List<Map<String, Object>> staffList = (List<Map<String, Object>>) request.getAtt
 			<th>時給</th>
 			<th>権限</th>
 			<th>状態</th>
+			<th>操作</th>
 		</tr>
 
 		<%
@@ -56,6 +72,8 @@ List<Map<String, Object>> staffList = (List<Map<String, Object>>) request.getAtt
 			<td><%=Boolean.TRUE.equals(staff.get("isActive"))
 		? "有効"
 		: "無効"%></td>
+			<td><a href="admin-edit-staff?staffId=<%=staff.get("staffId")%>">
+					編集 </a></td>
 		</tr>
 		<%
 		}
@@ -65,7 +83,8 @@ List<Map<String, Object>> staffList = (List<Map<String, Object>>) request.getAtt
 		} else {
 		%>
 		<tr>
-			<td colspan="5">スタッフが登録されていません。</td>
+			<td colspan="6">スタッフが登録されていません。</td>
+
 		</tr>
 		<%
 		}
