@@ -28,10 +28,14 @@ List<Map<String, Object>> staffList = (List<Map<String, Object>>) request.getAtt
 	%>
 	<p>スタッフ情報を更新しました。</p>
 	<%
-}
-
-if ("notfound".equals(error)) {
-%>
+	}
+	if ("password".equals(success)) {
+	%>
+	<p>パスワードを再設定しました。</p>
+	<%
+	}
+	if ("notfound".equals(error)) {
+	%>
 	<p>対象のスタッフが見つかりません。</p>
 	<%
 }
@@ -44,6 +48,7 @@ if ("notfound".equals(error)) {
 	<p>
 		<a href="admin-staff-create.jsp">新しいスタッフを登録</a>
 	</p>
+
 
 	<table border="1">
 		<tr>
@@ -73,7 +78,9 @@ if ("notfound".equals(error)) {
 		? "有効"
 		: "無効"%></td>
 			<td><a href="admin-edit-staff?staffId=<%=staff.get("staffId")%>">
-					編集 </a></td>
+					編集 </a> <span style="margin-left: 20px;"></span><a
+				href="admin-reset-staff-password?staffId=<%=staff.get("staffId")%>">
+					パスワード再設定 </a></td>
 		</tr>
 		<%
 		}
