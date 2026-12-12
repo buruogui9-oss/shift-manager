@@ -33,12 +33,23 @@ if (staffId == null || role == null) {
 	%>
 
 	<h2>管理者メニュー</h2>
+
+	<h3>スタッフ管理</h3>
 	<ul>
-		<li>スタッフ管理</li>
+		<li><a href="admin-staff-list">スタッフ一覧・登録</a></li>
+	</ul>
+
+	<h3>シフト管理</h3>
+	<ul>
 		<li><a href="admin-shift-requests">シフト希望管理</a></li>
-		<li>シフト作成・編集</li>
-		<li>確定シフト一覧</li>
-		<li>店舗ルール管理</li>
+		<li><a href="admin-create-shift-direct">シフト登録</a></li>
+		<li><a href="admin-shifts">確定シフト一覧・編集・削除</a></li>
+		
+	</ul>
+
+	<h3>店舗管理</h3>
+	<ul>
+		<li><a href="admin-store-rules">店舗ルール管理</a></li>
 	</ul>
 
 	<%
